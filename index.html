@@ -172,7 +172,7 @@ section {
 }
 
 @media (max-width: 767px) {
-    section { padding: 60px 0; }
+    section { padding: 48px 0; }
     .hero-section { padding-top: 110px; }
     .case-grid { grid-template-columns: 1fr; }
     .case-study .project-img { height: 190px; }
@@ -181,6 +181,21 @@ section {
     .hero-name { letter-spacing: 1px; }
     .dev-badge { gap: 7px; }
     .dev-badge span { padding: 8px 12px; }
+    .row { margin: -6px; }
+    .row > * { padding: 6px; }
+    .glass.p-4,
+    .glass.p-5 { padding: 1rem !important; }
+    .skill-card h4 { font-size: 1rem; }
+    .skill-card p,
+    .skill-card li { font-size: .78rem; }
+    .skill-card ul { padding-left: 1rem; }
+    .counter-card p { font-size: .72rem; }
+    .counter-card h5 { font-size: .9rem; }
+    .section-lead { font-size: .9rem; }
+    .cta-panel { border-radius: 16px; }
+    .footer-shell { padding: 40px 18px; border-radius: 22px; }
+    .footer-title { font-size: 2rem; }
+    .scouting-skills { grid-template-columns: 1fr; }
 }
 
 /* Accordion override */
@@ -371,21 +386,18 @@ section {
     animation:pulse 1.5s infinite;
 }
 
-/* ===============================
-   MOUSE TRAIL
-==================================*/
-
-.trail{
+/* Cursor dots */
+.cursor-dot {
     position: fixed;
-    width: 12px;
-    height: 12px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     pointer-events: none;
     background: linear-gradient(45deg,#ff7a00,#00b86b);
-    z-index:9999;
-    opacity:0.8;
-    transform: translate(-50%, -50%);
-    animation: trailFade 0.7s linear forwards;
+    z-index: 9999;
+    opacity: .7;
+    transform: translate(-50%, -50%) scale(.6);
+    transition: opacity .2s ease;
 }
 
 /* ===============================
@@ -418,13 +430,6 @@ section {
     }
     100%{
         box-shadow:0 0 0 0 rgba(0,184,107,0);
-    }
-}
-
-@keyframes trailFade{
-    to{
-        opacity:0;
-        transform:translate(-50%,-50%) scale(0);
     }
 }
 
@@ -534,6 +539,140 @@ footer {
     z-index: 1;
 }
 
+.footer-shell {
+    position: relative;
+    overflow: hidden;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 24px;
+    border-radius: 28px;
+    background:
+        linear-gradient(135deg, rgba(0,184,107,.17), rgba(255,122,0,.13)),
+        rgba(255,255,255,.72);
+    border: 1px solid rgba(0,0,0,.08);
+    box-shadow: 0 24px 60px rgba(0,0,0,.12);
+    backdrop-filter: blur(18px);
+}
+
+.footer-shell::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    top: -120px;
+    right: -70px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,122,0,.38), transparent 68%);
+    animation: footerOrb 7s ease-in-out infinite;
+}
+
+.footer-shell::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    bottom: -110px;
+    left: -50px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,184,107,.34), transparent 68%);
+    animation: footerOrb 8s ease-in-out infinite reverse;
+}
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-kicker {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.72);
+    color: #00a661;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.footer-title {
+    max-width: 760px;
+    margin: 18px auto 12px;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.footer-title span {
+    background: linear-gradient(45deg, #ff7a00, #00b86b);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-line {
+    width: 80px;
+    height: 4px;
+    margin: 22px auto;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #ff7a00, #00b86b);
+}
+
+@keyframes footerOrb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(18px, 12px) scale(1.12); }
+}
+
+.skill-group-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0 2px;
+    color: #00a661;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.skill-group-title::before,
+.skill-group-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,184,107,.45));
+}
+
+.skill-group-title::after {
+    background: linear-gradient(90deg, rgba(0,184,107,.45), transparent);
+}
+
+.scouting-skills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.scouting-skills span {
+    padding: 8px;
+    border-radius: 10px;
+    background: rgba(0,184,107,.08);
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal-ready .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* glow effect */
 .social-icon::before{
     content:'';
@@ -610,6 +749,9 @@ footer {
     width: 100%;
     padding: 12px;
 }
+
+.col-6 { width: 50% !important; }
+.col-12 { width: 100% !important; }
 
 .d-flex { display: flex !important; }
 .d-block { display: block !important; }
@@ -1442,7 +1584,7 @@ footer {
     <div class="row g-4">
 
         <!-- Projects -->
-        <div class="col-md-4">
+        <div class="col-6 col-md-4">
             <div class="glass p-4 h-100 counter-card">
 
                 <i class="bi bi-kanban-fill fs-1 orange"></i>
@@ -1459,7 +1601,7 @@ footer {
         </div>
 
         <!-- Skills -->
-        <div class="col-md-4">
+        <div class="col-6 col-md-4">
             <div class="glass p-4 h-100 counter-card">
 
                 <i class="bi bi-code-slash fs-1 green"></i>
@@ -1476,7 +1618,7 @@ footer {
         </div>
 
         <!-- Experience -->
-        <div class="col-md-4">
+        <div class="col-6 col-md-4">
             <div class="glass p-4 h-100 counter-card">
 
                 <i class="bi bi-building-check fs-1 orange"></i>
@@ -1543,8 +1685,10 @@ class="img-fluid">
 
 <div class="row g-4">
 
+<div class="col-12 skill-group-title">Technical Skills</div>
+
 <!-- CODING -->
-<div class="col-lg-3 col-md-6">
+<div class="col-6 col-lg-3 col-md-6">
 <div class="glass p-4 h-100 skill-card">
 <div class="text-center">
 <i class="bi bi-code-slash fs-1 orange"></i>
@@ -1571,8 +1715,10 @@ My focus is on creating functional, scalable, and user-friendly systems.
 </div>
 </div>
 
+<div class="col-12 skill-group-title">Non-Technical Skills</div>
+
 <!-- TEACHING -->
-<div class="col-lg-3 col-md-6">
+<div class="col-6 col-lg-3 col-md-6">
 <div class="glass p-4 h-100 skill-card">
 <div class="text-center">
 <i class="bi bi-mortarboard fs-1 green"></i>
@@ -1599,8 +1745,10 @@ with a focus on making technical concepts simple and practical.
 </div>
 </div>
 
+<div class="col-12 skill-group-title">Technical Skills</div>
+
 <!-- NETWORKING -->
-<div class="col-lg-3 col-md-6">
+<div class="col-6 col-lg-3 col-md-6">
 <div class="glass p-4 h-100 skill-card">
 <div class="text-center">
 <i class="bi bi-router fs-1 orange"></i>
@@ -1626,8 +1774,10 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
 </div>
 </div>
 
+<div class="col-12 skill-group-title">Non-Technical Skills</div>
+
 <!-- PHOTOGRAPHY -->
-<div class="col-lg-3 col-md-6">
+<div class="col-6 col-lg-3 col-md-6">
 <div class="glass p-4 h-100 interest-card">
 <div class="text-center">
 <i class="bi bi-camera-fill fs-1 orange"></i>
@@ -1645,6 +1795,32 @@ I use photography to document community work, events, and meaningful progress.
 <li><b>Visual Documentation:</b> Supporting reports and project storytelling.</li>
 <li><b>Community Media:</b> Documenting Sound Mental Health programs and activities.</li>
 </ul>
+
+</div>
+</div>
+
+<!-- SCOUTING -->
+<div class="col-6 col-lg-3 col-md-6">
+<div class="glass p-4 h-100 interest-card">
+<div class="text-center">
+<i class="bi bi-compass-fill fs-1 green"></i>
+<h4 class="mt-2">Scouting Skills</h4>
+</div>
+
+<hr>
+
+<p>
+Scouting developed practical leadership and character skills through real outdoor
+and community experiences.
+</p>
+
+<div class="scouting-skills">
+<span>Leadership</span>
+<span>Teamwork</span>
+<span>First Aid</span>
+<span>Self-Reliance</span>
+<span>Problem Solving</span>
+</div>
 
 </div>
 </div>
@@ -1784,26 +1960,27 @@ I use photography to document community work, events, and meaningful progress.
             <div class="glass p-4 h-100 experience-card">
 
                 <div class="d-flex align-items-center gap-3">
-                    <i class="bi bi-signpost-split-fill fs-2 green"></i>
+                    <i class="bi bi-heart-pulse-fill fs-2 green"></i>
                     <div>
-                        <h5 class="mb-0 fw-bold">Scouting Leadership &amp; Mentorship</h5>
-                        <small class="orange">St. Dominic Savio School</small>
+                        <h5 class="mb-0 fw-bold">Community Technology &amp; Platform Manager</h5>
+                        <small class="orange">Sound Mental Health</small>
                     </div>
                 </div>
 
                 <div class="mt-2">
-                    <span class="badge bg-success">2023 – 2024</span>
+                    <span class="badge bg-success">Current Work</span>
                 </div>
 
                 <p class="mt-3">
-                    Supported young people through scouting, leadership practice, outdoor activities,
-                    and character development.
+                    Build and manage the organization’s live activities platform while supporting
+                    community programs and contributing as an organizer.
                 </p>
 
                 <ul>
-                    <li>Mentored learners in teamwork, responsibility, discipline, and service.</li>
-                    <li>Supported outdoor activities and practical leadership experiences.</li>
-                    <li>Helped learners build confidence through structured community participation.</li>
+                    <li>Developed and maintain the live activities platform at activities.soundmental.org.</li>
+                    <li>Coordinate digital activities, participation workflows, and public information.</li>
+                    <li>Support community awareness programs and organize events.</li>
+                    <li>Maintain reliable platform operations and improve the user experience.</li>
                 </ul>
 
             </div>
@@ -2191,53 +2368,44 @@ I use photography to document community work, events, and meaningful progress.
 </section>
 
 <footer class="text-center py-5" id="contact">
+<div class="footer-shell">
+    <div class="footer-content">
+        <span class="footer-kicker">Let’s build something useful</span>
+        <h2 class="footer-title">Have an idea, system, or community project?<br><span>Let’s make it real.</span></h2>
+        <p class="section-lead">
+            Systems development, ICT teaching, and community technology —
+            built with purpose, clarity, and impact.
+        </p>
 
-<h4 class="fw-bold hero-name">
-    Elias Mutugi Kiura
-</h4>
+        <div class="footer-line"></div>
 
-<p class="green">
-Building systems that impact people.
-</p>
+        <div class="social-links d-flex justify-content-center gap-4 flex-wrap">
+            <a href="https://github.com/Eliastush"
+               target="_blank" rel="noopener"
+               class="social-icon github"
+               aria-label="GitHub profile">
+                <i class="bi bi-github"></i>
+            </a>
 
-<!-- SOCIAL LINKS -->
-<div class="social-links d-flex justify-content-center gap-4 mt-4 flex-wrap">
+            <a href="https://wa.me/254720633477"
+               target="_blank" rel="noopener"
+               class="social-icon whatsapp"
+               aria-label="WhatsApp contact">
+                <i class="bi bi-whatsapp"></i>
+            </a>
 
-    <!-- GitHub -->
-    <a href="https://github.com/Eliastush"
-       target="_blank"
-       class="social-icon github"
-       aria-label="GitHub profile">
+            <a href="tel:+254720633477"
+               class="social-icon phone"
+               aria-label="Phone contact">
+                <i class="bi bi-telephone-fill"></i>
+            </a>
+        </div>
 
-        <i class="bi bi-github"></i>
-
-    </a>
-
-    <!-- WhatsApp -->
-    <a href="https://wa.me/254720633477"
-       target="_blank"
-       class="social-icon whatsapp"
-       aria-label="WhatsApp contact">
-
-        <i class="bi bi-whatsapp"></i>
-
-    </a>
-
-    <!-- Phone -->
-    <a href="tel:+254720633477"
-       class="social-icon phone"
-       aria-label="Phone contact">
-
-        <i class="bi bi-telephone-fill"></i>
-
-    </a>
-
+        <p class="small mt-4 text-muted mb-0">
+            © 2027 Elias Mutugi Kiura · Built for impact
+        </p>
+    </div>
 </div>
-
-<p class="small mt-4 text-muted">
-© 2026 Elias Mutugi Kiura
-</p>
-
 </footer>
 
 
@@ -2248,7 +2416,32 @@ Building systems that impact people.
 <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 
 <script>
-AOS.init();
+if (window.AOS) {
+    AOS.init();
+}
+
+/* Scroll reveal for cards and section elements */
+document.documentElement.classList.add("reveal-ready");
+const revealTargets = document.querySelectorAll(
+    ".glass, .tech-badge, .case-item, .skill-group-title, .section-kicker, .section-title, .footer-shell"
+);
+
+revealTargets.forEach(target => target.classList.add("reveal"));
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    revealTargets.forEach(target => revealObserver.observe(target));
+} else {
+    revealTargets.forEach(target => target.classList.add("visible"));
+}
 
 /* Local menu fallback when Bootstrap JavaScript CDN is unavailable */
 if (!window.bootstrap) {
@@ -2284,6 +2477,7 @@ document.querySelectorAll(".counter").forEach(counter => {
     update();
 });
 
+if (window.particlesJS) {
 particlesJS("particles-js", {
   particles: {
     number: { value: 70 },
@@ -2307,6 +2501,7 @@ particlesJS("particles-js", {
     }
   }
 });
+}
 
 
 
@@ -2326,26 +2521,44 @@ setInterval(() => {
 }, 3000);
 
 
-/* ==================================
-   MOUSE TRAIL EFFECT
-================================== */
+/* Cursor-following dots */
+if (window.matchMedia("(pointer: fine)").matches) {
+    const cursorDots = [];
+    const cursorTarget = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 
-document.addEventListener("mousemove", function(e){
+    for (let i = 0; i < 8; i++) {
+        const dot = document.createElement("span");
+        dot.className = "cursor-dot";
+        dot.style.opacity = String(0.75 - i * 0.07);
+        dot.style.width = `${Math.max(3, 9 - i)}px`;
+        dot.style.height = `${Math.max(3, 9 - i)}px`;
+        document.body.appendChild(dot);
+        cursorDots.push({ element: dot, x: cursorTarget.x, y: cursorTarget.y });
+    }
 
-    const trail = document.createElement("div");
+    document.addEventListener("mousemove", event => {
+        cursorTarget.x = event.clientX;
+        cursorTarget.y = event.clientY;
+    });
 
-    trail.className = "trail";
+    function animateCursorDots() {
+        let x = cursorTarget.x;
+        let y = cursorTarget.y;
 
-    trail.style.left = e.pageX + "px";
-    trail.style.top = e.pageY + "px";
+        cursorDots.forEach((dot, index) => {
+            dot.x += (x - dot.x) * (0.34 - index * 0.018);
+            dot.y += (y - dot.y) * (0.34 - index * 0.018);
+            dot.element.style.left = `${dot.x}px`;
+            dot.element.style.top = `${dot.y}px`;
+            x = dot.x;
+            y = dot.y;
+        });
 
-    document.body.appendChild(trail);
+        requestAnimationFrame(animateCursorDots);
+    }
 
-    setTimeout(() => {
-        trail.remove();
-    }, 700);
-
-});
+    animateCursorDots();
+}
 
 </script>
 
