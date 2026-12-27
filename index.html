@@ -75,7 +75,104 @@ body {
 }
 
 /* Section spacing */
-section { padding: 60px 0; }
+section { padding: 80px 0; }
+
+.section-kicker {
+    color: #00b86b;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+.section-lead {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #58616b;
+}
+
+.tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    margin: 5px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(0,0,0,.07);
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0,0,0,.06);
+}
+
+.tech-badge i {
+    color: #00b86b;
+}
+
+.case-study {
+    overflow: hidden;
+}
+
+.case-study .project-img {
+    height: 230px;
+}
+
+.case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.case-item {
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(0,0,0,.06);
+}
+
+.case-item strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #00b86b;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.impact-note {
+    border-left: 4px solid #00b86b;
+    background: rgba(0,184,107,.08);
+    padding: 12px 15px;
+    border-radius: 10px;
+}
+
+.live-card {
+    border: 1px solid rgba(0,184,107,.28);
+    box-shadow: 0 18px 45px rgba(0,184,107,.12);
+}
+
+.cta-panel {
+    background: linear-gradient(135deg, rgba(0,184,107,.14), rgba(255,122,0,.12));
+    border: 1px solid rgba(0,0,0,.07);
+}
+
+.interest-card {
+    transition: .3s ease;
+}
+
+.interest-card:hover {
+    transform: translateY(-6px);
+}
+
+@media (max-width: 767px) {
+    section { padding: 60px 0; }
+    .case-grid { grid-template-columns: 1fr; }
+    .case-study .project-img { height: 190px; }
+}
 
 /* Accordion override */
 .accordion-button:not(.collapsed) {
@@ -466,6 +563,503 @@ section { padding: 60px 0; }
 
 <body>
 
+<!-- ==================== CHRISTMAS POPUP ==================== -->
+<div id="xmas-popup" class="xmas-popup">
+  <div class="xmas-overlay"></div>
+
+  <div class="xmas-modal">
+    <canvas id="xmas-canvas"></canvas>
+
+    <button type="button" class="xmas-close" id="xmas-close" aria-label="Close">&times;</button>
+
+    <div class="xmas-body">
+      <div class="xmas-badge">Season’s Greetings</div>
+
+      <div class="xmas-icons">
+        <span>🎁</span>
+        <span>🎄</span>
+        <span>⭐</span>
+        <span>🎄</span>
+        <span>🎁</span>
+      </div>
+
+      <h2 class="xmas-title">Merry Christmas</h2>
+      <h3 class="xmas-subtitle">Happy New Year 2027</h3>
+
+      <p class="xmas-message">
+        Wishing you joy, peace, and success this festive season.<br>
+        Thank you for visiting — may the new year bring great opportunities!
+      </p>
+
+      <div class="xmas-countdown" id="xmas-countdown">
+        <div class="count-box">
+          <span id="c-days">00</span>
+          <small>Days</small>
+        </div>
+        <div class="count-box">
+          <span id="c-hours">00</span>
+          <small>Hours</small>
+        </div>
+        <div class="count-box">
+          <span id="c-mins">00</span>
+          <small>Mins</small>
+        </div>
+        <div class="count-box">
+          <span id="c-secs">00</span>
+          <small>Secs</small>
+        </div>
+      </div>
+
+      <p class="xmas-count-label">Countdown to 2027</p>
+
+      <div class="xmas-regards">
+        <span class="regards-line"></span>
+        <p>Warm regards from <strong>Elias Mutugi</strong></p>
+        <span class="regards-line"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="xmas-audio" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946f2f3e3c.mp3?filename=merry-christmas-155002.mp3" type="audio/mpeg">
+</audio>
+
+<template id="xmas-style-template">
+<style>
+.xmas-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.xmas-popup.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.xmas-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 25, 50, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.xmas-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: min(90vh, 640px);
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(165deg, #fffdf9 0%, #f7f1e8 50%, #eef6f0 100%);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  animation: modalPop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#xmas-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.xmas-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.07);
+  color: #5a4a3a;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.xmas-close:hover {
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.xmas-body {
+  position: relative;
+  z-index: 2;
+  padding: 32px 24px 26px;
+  text-align: center;
+}
+
+.xmas-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #5c3d1e;
+  background: linear-gradient(135deg, #f5e0a3, #e2c36a);
+  border-radius: 50px;
+}
+
+.xmas-icons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.xmas-icons span {
+  display: inline-block;
+  animation: bounce 2.2s ease-in-out infinite;
+}
+.xmas-icons span:nth-child(2) { animation-delay: 0.15s; }
+.xmas-icons span:nth-child(3) { animation-delay: 0.3s; }
+.xmas-icons span:nth-child(4) { animation-delay: 0.45s; }
+.xmas-icons span:nth-child(5) { animation-delay: 0.6s; }
+
+.xmas-title {
+  margin: 0 0 4px;
+  font-size: clamp(26px, 7vw, 34px);
+  font-weight: 800;
+  color: #2d2438;
+  line-height: 1.2;
+}
+
+.xmas-subtitle {
+  margin: 0 0 12px;
+  font-size: clamp(15px, 4vw, 19px);
+  font-weight: 600;
+  color: #b8860b;
+}
+
+.xmas-message {
+  margin: 0 0 18px;
+  font-size: clamp(13px, 3.5vw, 14px);
+  line-height: 1.65;
+  color: #5a4f63;
+}
+
+.xmas-countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.count-box {
+  flex: 1 1 60px;
+  max-width: 72px;
+  min-width: 56px;
+  padding: 10px 6px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.count-box span {
+  display: block;
+  font-size: clamp(18px, 5vw, 22px);
+  font-weight: 800;
+  color: #2d2438;
+  line-height: 1.15;
+}
+
+.count-box small {
+  font-size: 10px;
+  font-weight: 600;
+  color: #8a7f96;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.xmas-count-label {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: #8a7f96;
+}
+
+.xmas-regards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  border: 1px solid rgba(201, 168, 75, 0.35);
+}
+
+.xmas-regards p {
+  margin: 0;
+  font-size: clamp(13px, 3.5vw, 14px);
+  color: #4a3f55;
+  white-space: nowrap;
+}
+
+.xmas-regards strong {
+  color: #2d2438;
+  font-weight: 700;
+}
+
+.regards-line {
+  flex: 1;
+  max-width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (max-width: 400px) {
+  .xmas-popup {
+    padding: 12px;
+  }
+
+  .xmas-modal {
+    border-radius: 18px;
+    max-height: 92vh;
+  }
+
+  .xmas-body {
+    padding: 26px 16px 20px;
+  }
+
+  .xmas-icons {
+    font-size: 20px;
+    gap: 8px;
+  }
+
+  .xmas-countdown {
+    gap: 6px;
+  }
+
+  .count-box {
+    min-width: 52px;
+    padding: 8px 4px;
+  }
+
+  .xmas-regards {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px;
+  }
+
+  .xmas-regards p {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .regards-line {
+    display: none;
+  }
+}
+
+@media (max-height: 560px) {
+  .xmas-body {
+    padding-top: 22px;
+    padding-bottom: 16px;
+  }
+
+  .xmas-icons {
+    margin-bottom: 6px;
+  }
+
+  .xmas-message {
+    margin-bottom: 12px;
+  }
+
+  .xmas-countdown {
+    margin-bottom: 4px;
+  }
+
+  .count-box {
+    padding: 7px 4px;
+  }
+}
+</style>
+</template>
+
+<script>
+(function () {
+  const styleTemplate = document.getElementById("xmas-style-template");
+  document.head.appendChild(styleTemplate.content.firstElementChild.cloneNode(true));
+  const popup = document.getElementById("xmas-popup");
+  const closeBtn = document.getElementById("xmas-close");
+  const audio = document.getElementById("xmas-audio");
+  const canvas = document.getElementById("xmas-canvas");
+
+  function showPopup() {
+    popup.classList.add("show");
+    document.body.style.overflow = "hidden";
+    tryPlayMusic();
+  }
+
+  setTimeout(showPopup, 1000);
+
+  function closePopup() {
+    popup.classList.remove("show");
+    document.body.style.overflow = "";
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+  }
+
+  closeBtn.addEventListener("click", closePopup);
+  popup.querySelector(".xmas-overlay").addEventListener("click", closePopup);
+
+  function tryPlayMusic() {
+    if (!audio) return;
+    audio.volume = 0.45;
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        const resume = () => {
+          audio.play().catch(() => {});
+          document.removeEventListener("click", resume);
+          document.removeEventListener("touchstart", resume);
+        };
+        document.addEventListener("click", resume, { once: true });
+        document.addEventListener("touchstart", resume, { once: true });
+      });
+    }
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    const target = new Date("2027-01-01T00:00:00");
+    const diff = Math.max(0, target - now);
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("c-days").textContent = String(d).padStart(2, "0");
+    document.getElementById("c-hours").textContent = String(h).padStart(2, "0");
+    document.getElementById("c-mins").textContent = String(m).padStart(2, "0");
+    document.getElementById("c-secs").textContent = String(s).padStart(2, "0");
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    let w, h;
+    const particles = [];
+
+    function resize() {
+      const modal = canvas.parentElement;
+      w = modal.clientWidth;
+      h = modal.clientHeight;
+      canvas.width = w;
+      canvas.height = h;
+    }
+
+    function createParticles() {
+      particles.length = 0;
+      const snowCount = Math.min(50, Math.floor(w / 8));
+      for (let i = 0; i < snowCount; i++) {
+        particles.push({
+          type: "snow",
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.4 + 1,
+          speed: Math.random() * 1.1 + 0.3,
+          wind: Math.random() * 0.5 - 0.25,
+          opacity: Math.random() * 0.45 + 0.3
+        });
+      }
+      const gifts = ["🎁", "🎄", "⭐", "🔔"];
+      for (let i = 0; i < 8; i++) {
+        particles.push({
+          type: "gift",
+          x: Math.random() * w,
+          y: Math.random() * h - h,
+          size: Math.random() * 9 + 13,
+          speed: Math.random() * 1.3 + 0.5,
+          wind: Math.random() * 0.7 - 0.35,
+          emoji: gifts[Math.floor(Math.random() * gifts.length)],
+          rot: Math.random() * 360,
+          rotSpeed: Math.random() * 2 - 1
+        });
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      particles.forEach((p) => {
+        if (p.type === "snow") {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(160, 185, 210, ${p.opacity})`;
+          ctx.fill();
+          p.y += p.speed;
+          p.x += p.wind;
+          if (p.y > h + 5) { p.y = -5; p.x = Math.random() * w; }
+        } else {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.font = p.size + "px serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(p.emoji, 0, 0);
+          ctx.restore();
+          p.y += p.speed;
+          p.x += p.wind;
+          p.rot += p.rotSpeed;
+          if (p.y > h + 30) { p.y = -30; p.x = Math.random() * w; }
+        }
+      });
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    createParticles();
+    draw();
+    window.addEventListener("resize", () => {
+      resize();
+      createParticles();
+    });
+  }
+})();
+</script>
+
 <div id="particles-js"></div>
 
 
@@ -480,7 +1074,7 @@ section { padding: 60px 0; }
     <h1>K<small>iura</small> E<small>lias</small> M<small>utugi</small></h1>
 </a>
 
-<button class="navbar-toggler"
+<button type="button" class="navbar-toggler" aria-label="Toggle navigation"
         data-bs-toggle="collapse"
         data-bs-target="#navMenu">
 
@@ -494,6 +1088,10 @@ section { padding: 60px 0; }
 
 <li class="nav-item">
 <a class="nav-link" href="#skills">Skills</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#stack">Tech Stack</a>
 </li>
 
 <li class="nav-item">
@@ -522,19 +1120,20 @@ section { padding: 60px 0; }
         <div class="hero-slider mb-4">
 
             <div class="hero-slide active">
-                <img src="official.jpg">
+                <img src="official.jpg" alt="Elias Mutugi Kiura">
             </div>
 
             <div class="hero-slide">
-                <img src="1.jpg">
+                <img src="1.jpg" alt="Elias Mutugi Kiura portrait">
             </div>
 
             <div class="hero-slide">
-                <img src="2.jpg">
-            </div>    
-            
+                <img src="2.jpg" alt="Elias Mutugi Kiura at a community activity">
+            </div>
+
             <div class="hero-slide">
-                <img src="https://soundmental.org/wp-content/uploads/EliasMutugi.jpg">
+                <img src="https://soundmental.org/wp-content/uploads/EliasMutugi.jpg"
+                     alt="Elias Mutugi Kiura with Sound Mental Health">
             </div>
 
         </div>
@@ -573,18 +1172,20 @@ section { padding: 60px 0; }
 
 </div>
 
-        <!-- ROLE (typing effect) -->
-        <h4 class="typing orange mb-2" id="typing"></h4>
+        <!-- ROLE -->
+        <h2 class="h4 orange fw-bold mb-3">
+            Full-Stack Developer · Systems Builder · ICT Specialist
+        </h2>
 
         <!-- TAGLINE -->
-        <p class="green mb-3">
-            ICT Teacher • Web Developer • System Builder • Mentor
+        <p class="green fw-semibold mb-3">
+            I build real systems for schools and organizations.
         </p>
 
         <!-- SHORT BIO -->
         <p class="small mb-4">
-            I build real-world systems, teach ICT using practical approaches,
-            and develop solutions that improve education and digital transformation in schools and organizations.
+            From school administration and support workflows to live community platforms,
+            I combine software development, ICT support, teaching, and mentoring to deliver useful digital solutions.
         </p>
 
         <!-- CTA BUTTONS -->
@@ -620,9 +1221,9 @@ section { padding: 60px 0; }
 
                 <i class="bi bi-kanban-fill fs-1 orange"></i>
 
-                <h2 class="counter fw-bold mt-2 orange" data-target="4">0</h2>
+                <h2 class="counter fw-bold mt-2 orange" data-target="5">5</h2>
 
-                <h5 class="fw-bold">Major Projects</h5>
+                <h5 class="fw-bold">Major Projects Completed</h5>
 
                 <p class="small text-muted">
                     Built full-stack systems including school management, ticketing systems, and API-based applications using PHP, Laravel and JavaScript.
@@ -637,12 +1238,12 @@ section { padding: 60px 0; }
 
                 <i class="bi bi-code-slash fs-1 green"></i>
 
-                <h2 class="counter fw-bold mt-2 green" data-target="8">0</h2>
+                <h2 class="counter fw-bold mt-2 green" data-target="4">4</h2>
 
-                <h5 class="fw-bold">Technical Domains</h5>
+                <h5 class="fw-bold">Institutions Worked With</h5>
 
                 <p class="small text-muted">
-                    Experienced across programming, databases, networking, system support, teaching, and UI/UX development.
+                    Hands-on experience across schools, government ICT operations, publishing, and community organizations.
                 </p>
 
             </div>
@@ -654,12 +1255,12 @@ section { padding: 60px 0; }
 
                 <i class="bi bi-building-check fs-1 orange"></i>
 
-                <h2 class="counter fw-bold mt-2 orange" data-target="4">0</h2>
+                <h2 class="counter fw-bold mt-2 orange" data-target="5">5</h2>
 
-                <h5 class="fw-bold">Institutions Worked</h5>
+                <h5 class="fw-bold">Systems Built</h5>
 
                 <p class="small text-muted">
-                    Hands-on experience in schools, ICT labs, government institutions, and volunteer organizations.
+                    Built and maintained systems for exams, ticketing, school administration, community activities, and country data.
                 </p>
 
             </div>
@@ -683,18 +1284,45 @@ class="img-fluid">
 </section> -->
 
 
+<!-- TECH STACK -->
+<section class="container" id="stack">
+    <div class="text-center mb-4">
+        <span class="section-kicker">Tools &amp; platforms</span>
+        <h2 class="section-title mt-2">TECH STACK</h2>
+        <p class="section-lead">
+            A practical toolkit for building, supporting, and maintaining production systems.
+        </p>
+    </div>
+
+    <div class="glass p-4 text-center">
+        <span class="tech-badge"><i class="bi bi-filetype-php"></i> PHP</span>
+        <span class="tech-badge"><i class="bi bi-box-seam"></i> Laravel</span>
+        <span class="tech-badge"><i class="bi bi-database-fill"></i> MySQL</span>
+        <span class="tech-badge"><i class="bi bi-filetype-js"></i> JavaScript</span>
+        <span class="tech-badge"><i class="bi bi-filetype-py"></i> Python</span>
+        <span class="tech-badge"><i class="bi bi-filetype-html"></i> HTML &amp; CSS</span>
+        <span class="tech-badge"><i class="bi bi-router"></i> Networking</span>
+        <span class="tech-badge"><i class="bi bi-diagram-3"></i> System Design</span>
+        <span class="tech-badge"><i class="bi bi-tools"></i> ICT Support</span>
+        <span class="tech-badge"><i class="bi bi-git"></i> Git &amp; GitHub</span>
+    </div>
+</section>
+
 <!-- SKILLS -->
 <section class="container" id="skills">
-<h2 class="text-center mb-4">CORE EXPERTISE</h2>
+<div class="text-center mb-4">
+    <span class="section-kicker">What I do</span>
+    <h2 class="section-title mt-2">CORE EXPERTISE</h2>
+</div>
 
 <div class="row g-4">
 
 <!-- CODING -->
-<div class="col-md-4">
+<div class="col-lg-3 col-md-6">
 <div class="glass p-4 h-100 skill-card">
 <div class="text-center">
 <i class="bi bi-code-slash fs-1 orange"></i>
-<h4 class="mt-2">Coding & Development</h4>
+<h4 class="mt-2">Coding &amp; Development</h4>
 </div>
 
 <hr>
@@ -707,7 +1335,7 @@ My focus is on creating functional, scalable, and user-friendly systems.
 <ul>
 <li><b>Backend Development:</b> PHP (Laravel) for building systems like school management and ticketing platforms.</li>
 
-<li><b>Scripting & Automation:</b> Python for data processing, automation tasks, and backend logic.</li>
+<li><b>Scripting &amp; Automation:</b> Python for data processing, automation tasks, and backend logic.</li>
 
 <li><b>Frontend Logic:</b> JavaScript for interactive UI and dynamic web features.</li>
 
@@ -718,11 +1346,11 @@ My focus is on creating functional, scalable, and user-friendly systems.
 </div>
 
 <!-- TEACHING -->
-<div class="col-md-4">
+<div class="col-lg-3 col-md-6">
 <div class="glass p-4 h-100 skill-card">
 <div class="text-center">
 <i class="bi bi-mortarboard fs-1 green"></i>
-<h4 class="mt-2">Teaching & Mentorship</h4>
+<h4 class="mt-2">Teaching &amp; Mentorship</h4>
 </div>
 
 <hr>
@@ -746,11 +1374,11 @@ with a focus on making technical concepts simple and practical.
 </div>
 
 <!-- NETWORKING -->
-<div class="col-md-4">
+<div class="col-lg-3 col-md-6">
 <div class="glass p-4 h-100 skill-card">
 <div class="text-center">
 <i class="bi bi-router fs-1 orange"></i>
-<h4 class="mt-2">Networking & IT Support</h4>
+<h4 class="mt-2">Networking &amp; IT Support</h4>
 </div>
 
 <hr>
@@ -767,6 +1395,29 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
 <li><b>ICT Lab Management:</b> Maintaining computers, servers, and school ICT infrastructure.</li>
 
 <li><b>Technical Support:</b> Supporting staff and students with ICT-related issues.</li>
+</ul>
+
+</div>
+</div>
+
+<!-- PHOTOGRAPHY -->
+<div class="col-lg-3 col-md-6">
+<div class="glass p-4 h-100 interest-card">
+<div class="text-center">
+<i class="bi bi-camera-fill fs-1 orange"></i>
+<h4 class="mt-2">Photography &amp; Storytelling</h4>
+</div>
+
+<hr>
+
+<p>
+I use photography to document community work, events, and meaningful progress.
+</p>
+
+<ul>
+<li><b>Event Coverage:</b> Capturing activities, workshops, and public engagements.</li>
+<li><b>Visual Documentation:</b> Supporting reports and project storytelling.</li>
+<li><b>Community Media:</b> Documenting Sound Mental Health programs and activities.</li>
 </ul>
 
 </div>
@@ -902,6 +1553,36 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
             </div>
         </div>
 
+        <!-- 5 -->
+        <div class="col-md-6">
+            <div class="glass p-4 h-100 experience-card">
+
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-signpost-split-fill fs-2 green"></i>
+                    <div>
+                        <h5 class="mb-0 fw-bold">Scouting Leadership &amp; Mentorship</h5>
+                        <small class="orange">St. Dominic Savio School</small>
+                    </div>
+                </div>
+
+                <div class="mt-2">
+                    <span class="badge bg-success">2023 – 2024</span>
+                </div>
+
+                <p class="mt-3">
+                    Supported young people through scouting, leadership practice, outdoor activities,
+                    and character development.
+                </p>
+
+                <ul>
+                    <li>Mentored learners in teamwork, responsibility, discipline, and service.</li>
+                    <li>Supported outdoor activities and practical leadership experiences.</li>
+                    <li>Helped learners build confidence through structured community participation.</li>
+                </ul>
+
+            </div>
+        </div>
+
     </div>
 </section>
 
@@ -932,7 +1613,8 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
                 </p>
 
                 <!-- Certificate dropdown -->
-                <button class="btn btn-sm btn-outline-success mt-2" data-bs-toggle="collapse" data-bs-target="#cert1">
+                <button type="button" class="btn btn-sm btn-outline-success mt-2"
+                        data-bs-toggle="collapse" data-bs-target="#cert1">
                     View Certificate
                 </button>
 
@@ -966,7 +1648,8 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
                 </p>
 
                 <!-- Certificate dropdown -->
-                <button class="btn btn-sm btn-outline-warning mt-2" data-bs-toggle="collapse" data-bs-target="#cert2">
+                <button type="button" class="btn btn-sm btn-outline-warning mt-2"
+                        data-bs-toggle="collapse" data-bs-target="#cert2">
                     View Certificate
                 </button>
 
@@ -979,90 +1662,132 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
             </div>
         </div>
 
+        <!-- 3 -->
+        <div class="col-md-6">
+            <div class="glass p-4 education-card h-100">
+
+                <div class="d-flex align-items-center gap-3">
+                    <i class="bi bi-universal-access-circle fs-2 green"></i>
+                    <div>
+                        <h5 class="fw-bold mb-0">Special Needs Education</h5>
+                        <small class="orange">Inclusive Learning Approach</small>
+                    </div>
+                </div>
+
+                <div class="mt-2">
+                    <span class="badge bg-info text-dark">Learner Support</span>
+                </div>
+
+                <p class="mt-3">
+                    I support learners with diverse needs through differentiated instruction,
+                    accessible learning materials, patient mentorship, and practical demonstrations.
+                </p>
+
+                <p class="small text-muted mb-0">
+                    Focus: inclusive classroom participation, individual pacing, and strengths-based guidance.
+                </p>
+
+            </div>
+        </div>
+
     </div>
 </section>
 
 <!-- PROJECTS -->
 <section class="container" id="projects">
-    <h2 class="text-center mb-5 fw-bold">PROJECTS</h2>
+    <div class="text-center mb-5">
+        <span class="section-kicker">Production work</span>
+        <h2 class="section-title mt-2">LIVE SYSTEMS &amp; PROJECT CASE STUDIES</h2>
+        <p class="section-lead">
+            Live, production-ready systems come first, followed by the engineering decisions behind them.
+        </p>
+    </div>
 
     <div class="row g-4">
 
-        <!-- 1 -->
-        <div class="col-md-4">
-            <div class="glass p-3 h-100 project-card">
+        <!-- LIVE SYSTEM -->
+        <div class="col-lg-12">
+            <div class="glass p-4 h-100 project-card case-study live-card">
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-5">
+                        <img class="project-img mb-3 mb-md-0" src="smh.jpeg" alt="Sound Mental Health activities platform">
+                    </div>
+                    <div class="col-md-7">
+                        <span class="badge bg-success mb-2">Live production system</span>
+                        <h3 class="fw-bold">Sound Mental Health Activities Platform</h3>
+                        <p>
+                            I built and manage the live activities platform for Sound Mental Health,
+                            supporting community programs and contributing as an organizer.
+                        </p>
 
-                <img class="project-img mb-3" src="https://media.licdn.com/dms/image/v2/D5612AQEfFbuu4KAHSg/article-cover_image-shrink_720_1280/B56ZhBJUEpH0AI-/0/1753439624952?e=2147483647&v=beta&t=exFPLVsp6Uh2AjmwqcBbnMSo76T-S3grxMGyJaxo878">
+                        <div class="case-grid mb-3">
+                            <div class="case-item">
+                                <strong>Problem</strong>
+                                Community activities and participation needed a clear, accessible digital workflow.
+                            </div>
+                            <div class="case-item">
+                                <strong>Solution</strong>
+                                A live platform for publishing activities, managing participation, and coordinating community programs.
+                            </div>
+                            <div class="case-item">
+                                <strong>Stack</strong>
+                                PHP, MySQL, JavaScript, HTML/CSS, and production hosting.
+                            </div>
+                            <div class="case-item">
+                                <strong>Impact</strong>
+                                Gives the organization a dependable public system for awareness, engagement, and activity coordination.
+                            </div>
+                        </div>
 
-                <h5 class="fw-bold">Exam Management System</h5>
+                        <div class="impact-note mb-3">
+                            <strong>My contribution:</strong> platform development, ongoing management,
+                            community program support, and organizer responsibilities.
+                        </div>
 
-                <div class="mb-2">
-                    <span class="badge bg-success">PHP</span>
-                    <span class="badge bg-dark">MySQL</span>
-                    <span class="badge bg-warning text-dark">Backend</span>
+                        <a class="btn btn-main px-4" target="_blank" rel="noopener"
+                           href="https://activities.soundmental.org">
+                            <i class="bi bi-globe"></i> Visit Live System
+                        </a>
+                    </div>
                 </div>
+            </div>
+        </div>
 
-                <p>
-                    A full academic system for managing students, exams, marks, and automated performance reporting. Built with structured database design and admin-level controls.
-                </p>
-
-                <a class="btn btn-sm btn-outline-success w-100" target="_blank"
+        <!-- EXAM CASE STUDY -->
+        <div class="col-lg-6">
+            <div class="glass p-4 h-100 project-card case-study">
+                <img class="project-img mb-3" src="https://media.licdn.com/dms/image/v2/D5612AQEfFbuu4KAHSg/article-cover_image-shrink_720_1280/B56ZhBJUEpH0AI-/0/1753439624952?e=2147483647&v=beta&t=exFPLVsp6Uh2AjmwqcBbnMSo76T-S3grxMGyJaxo878"
+                     alt="Exam Management System">
+                <h3 class="h5 fw-bold">Exam Management System</h3>
+                <div class="case-grid mb-3">
+                    <div class="case-item"><strong>Problem</strong>Exam records, marks, and performance reporting were difficult to manage consistently.</div>
+                    <div class="case-item"><strong>Solution</strong>A structured system for students, exams, marks, reports, and administrator controls.</div>
+                    <div class="case-item"><strong>Stack</strong>PHP, MySQL, HTML/CSS, and JavaScript.</div>
+                    <div class="case-item"><strong>Impact</strong>Centralizes academic records and makes performance reporting faster and easier to review.</div>
+                </div>
+                <a class="btn btn-sm btn-outline-success w-100" target="_blank" rel="noopener"
                    href="https://github.com/Eliastush/Exam-Management-System">
-                    <i class="bi bi-github"></i> View Project
+                    <i class="bi bi-github"></i> Repository &amp; Setup Guide
                 </a>
-
             </div>
         </div>
 
-        <!-- 2 -->
-        <div class="col-md-4">
-            <div class="glass p-3 h-100 project-card">
-
-                <img class="project-img mb-3" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmAtcuuxLv9J_3y3sAOVOeVQjdNCi-EckvoA&s">
-
-                <h5 class="fw-bold">Laravel Ticketing System</h5>
-
-                <div class="mb-2">
-                    <span class="badge bg-success">Laravel</span>
-                    <span class="badge bg-primary">PHP</span>
-                    <span class="badge bg-dark">MVC</span>
+        <!-- TICKETING CASE STUDY -->
+        <div class="col-lg-6">
+            <div class="glass p-4 h-100 project-card case-study">
+                <img class="project-img mb-3" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmAtcuuxLv9J_3y3sAOVOeVQjdNCi-EckvoA&s"
+                     alt="Laravel Ticketing System">
+                <h3 class="h5 fw-bold">Laravel Ticketing System</h3>
+                <div class="case-grid mb-3">
+                    <div class="case-item"><strong>Problem</strong>Support requests lacked a consistent ownership and status workflow.</div>
+                    <div class="case-item"><strong>Solution</strong>A Laravel application with role-based access, ticket tracking, and admin controls.</div>
+                    <div class="case-item"><strong>Stack</strong>Laravel, PHP, MySQL, MVC, Bootstrap, and JavaScript.</div>
+                    <div class="case-item"><strong>Impact</strong>Creates clear accountability and helps teams move issues from submission to resolution.</div>
                 </div>
-
-                <p>
-                    A support ticket system with role-based access, issue tracking, status workflow, and admin dashboard for managing support operations efficiently.
-                </p>
-
-                <a class="btn btn-sm btn-outline-success w-100" target="_blank"
+                <a class="btn btn-sm btn-outline-success w-100" target="_blank" rel="noopener"
                    href="https://github.com/Eliastush/laravel-ticketing-system">
-                    <i class="bi bi-github"></i> View Project
+                    <i class="bi bi-github"></i> Repository &amp; Setup Guide
                 </a>
-
-            </div>
-        </div>
-
-        <!-- 3 -->
-        <div class="col-md-4">
-            <div class="glass p-3 h-100 project-card">
-
-                <img class="project-img mb-3" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGuw71KF1R3Iyt0985w_goKM7gqbVJmdvupw&s">
-
-                <h5 class="fw-bold">School Management System</h5>
-
-                <div class="mb-2">
-                    <span class="badge bg-success">PHP</span>
-                    <span class="badge bg-dark">MySQL</span>
-                    <span class="badge bg-info text-dark">Full Stack</span>
-                </div>
-
-                <p>
-                    A complete school system managing students, teachers, classes, and academic records with structured relational database architecture.
-                </p>
-
-                <a class="btn btn-sm btn-outline-success w-100" target="_blank"
-                   href="https://github.com/Eliastush/School-management-system">
-                    <i class="bi bi-github"></i> View Project
-                </a>
-
             </div>
         </div>
 
@@ -1070,7 +1795,7 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
         <div class="col-md-4">
             <div class="glass p-3 h-100 project-card">
 
-                <img class="project-img mb-3" src="regions.jpeg">
+                <img class="project-img mb-3" src="regions.jpeg" alt="World Countries List project">
 
                 <h5 class="fw-bold">World Countries List</h5>
 
@@ -1092,42 +1817,16 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
             </div>
         </div>
 
-        <!-- 5 (NEW LOCAL IMPACT PROJECT) -->
-        <div class="col-md-4">
-            <div class="glass p-3 h-100 project-card">
-
-                <img class="project-img mb-3" src="smh.jpeg">
-                <h5 class="fw-bold">Mental Health Activities Platform</h5>
-
-                <div class="mb-2">
-                    <span class="badge bg-success">PHP</span>
-                    <span class="badge bg-dark">MySQL</span>
-                    <span class="badge bg-warning text-dark">Community System</span>
-                </div>
-
-                <p>
-                    A real-world platform developed for Sond Mental Health Organization to manage activities, research participation, and mental health awareness programs.
-                </p>
-
-                <a class="btn btn-sm btn-outline-success w-100" target="_blank"
-                   href="https://activities.soundmental.org">
-                    <i class="bi bi-globe"></i> Visit Live System
-                </a>
-
-            </div>
-        </div>
-
-
         <!-- 6 -->
 <div class="col-md-4">
     <div class="glass p-3 h-100 project-card">
 
-        <img class="project-img mb-3" src="local.jpeg">
+        <img class="project-img mb-3" src="local.jpeg" alt="Community and local technology projects">
 
         <!-- ICON + TITLE -->
         <div class="d-flex align-items-center gap-2 mb-2">
             <i class="bi bi-lightning-charge-fill orange fs-4"></i>
-            <h5 class="fw-bold mb-0">Community & Local Projects</h5>
+            <h5 class="fw-bold mb-0">Community &amp; Local Projects</h5>
         </div>
 
         <!-- BADGES -->
@@ -1148,7 +1847,7 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
             <div class="mini-project mb-3">
                 <h6 class="fw-bold mb-1">
                     <i class="bi bi-check-circle-fill green"></i>
-                    PA & Media Management Tools
+                    PA &amp; Media Management Tools
                 </h6>
 
                 <small class="text-muted">
@@ -1184,7 +1883,7 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
             <div class="mini-project">
                 <h6 class="fw-bold mb-1">
                     <i class="bi bi-check-circle-fill green"></i>
-                    Freelance Websites & Dashboards
+                    Freelance Websites &amp; Dashboards
                 </h6>
             </div>
 
@@ -1216,7 +1915,7 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
         <!-- IMAGE WRAPPER -->
         <div class="profile-img-wrapper mb-3">
             <img src="https://soundmental.org/wp-content/uploads/EliasMutugi.jpg"
-                 class="profile-img-large">
+                 class="profile-img-large" alt="Elias Mutugi Kiura">
         </div>
 
         <!-- TEXT -->
@@ -1244,6 +1943,27 @@ I provide technical support and maintain ICT systems, ensuring stable and secure
 </section>
 
 
+<!-- AVAILABILITY CTA -->
+<section class="container" aria-label="Availability">
+    <div class="glass cta-panel p-5 text-center">
+        <span class="section-kicker">Open to the right challenge</span>
+        <h2 class="section-title mt-2">Available for systems development, ICT teaching, and community tech projects</h2>
+        <p class="section-lead mt-3">
+            Need a practical system, an ICT educator, or technical support for a community initiative?
+            Let’s discuss the outcome you want to achieve.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+            <a href="https://wa.me/254720633477" target="_blank" rel="noopener"
+               class="btn btn-main px-4">
+                <i class="bi bi-whatsapp"></i> Contact on WhatsApp
+            </a>
+            <a href="Elias Mutugi CV.pdf" class="btn btn-outline-success px-4" download>
+                <i class="bi bi-download"></i> Download CV
+            </a>
+        </div>
+    </div>
+</section>
+
 <footer class="text-center py-5" id="contact">
 
 <h4 class="fw-bold hero-name">
@@ -1260,50 +1980,27 @@ Building systems that impact people.
     <!-- GitHub -->
     <a href="https://github.com/Eliastush"
        target="_blank"
-       class="social-icon github">
+       class="social-icon github"
+       aria-label="GitHub profile">
 
         <i class="bi bi-github"></i>
-
-    </a>
-
-    <!-- LinkedIn -->
-    <a href="YOUR_LINKEDIN_URL"
-       target="_blank"
-       class="social-icon linkedin">
-
-        <i class="bi bi-linkedin"></i>
-
-    </a>
-
-    <!-- Email -->
-    <a href="mailto:YOUR_EMAIL@gmail.com"
-       class="social-icon email">
-
-        <i class="bi bi-envelope-fill"></i>
 
     </a>
 
     <!-- WhatsApp -->
     <a href="https://wa.me/254720633477"
        target="_blank"
-       class="social-icon whatsapp">
+       class="social-icon whatsapp"
+       aria-label="WhatsApp contact">
 
         <i class="bi bi-whatsapp"></i>
 
     </a>
 
-    <!-- Facebook -->
-    <a href="YOUR_FACEBOOK_URL"
-       target="_blank"
-       class="social-icon facebook">
-
-        <i class="bi bi-facebook"></i>
-
-    </a>
-
     <!-- Phone -->
     <a href="tel:+254720633477"
-       class="social-icon phone">
+       class="social-icon phone"
+       aria-label="Phone contact">
 
         <i class="bi bi-telephone-fill"></i>
 
@@ -1326,19 +2023,6 @@ Building systems that impact people.
 
 <script>
 AOS.init();
-
-/* typing */
-let text = "ICT Teacher | Web Developer | System Builder  | Mentor";
-let i = 0;
-
-function type() {
-    if (i < text.length) {
-        document.getElementById("typing").innerHTML += text.charAt(i);
-        i++;
-        setTimeout(type, 90);
-    }
-}
-type();
 
 /* counters */
 document.querySelectorAll(".counter").forEach(counter => {
